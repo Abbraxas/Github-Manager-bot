@@ -1,0 +1,5 @@
+aiogram>=3.34,<4
+python-dotenv>=1.0
+cryptography>=43
+PyNaCl>=1.5
+psycopg[binary]>=3.2
