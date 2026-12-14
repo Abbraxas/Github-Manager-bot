@@ -5,5 +5,5 @@
    "SECRET_KEY": {"description": "Fernet key, see README"},
    "DATABASE_URL": {"description": "MongoDB or Postgres URL"}
 },
-"formation": {"worker": {"quantity": 1, "size": "standard-1x"}},
+"formation": {"worker": {"quantity": 1, "size": "eco"}},
 "buildpacks": [{"url": "heroku/python"}]}
