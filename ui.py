@@ -8,8 +8,16 @@ from cryptography.fernet import Fernet
 
 DATA = os.getenv("DATA_FILE", "data.json")
 DB = os.getenv("DATABASE_URL")
+MONGO = None
+if DB and DB.startswith("mongodb"):
+    from pymongo import MongoClient
+    MONGO = MongoClient(DB, serverSelectionTimeoutMS=15000)["ghbot"]["kv"]
 store = {"emoji": {}, "tokens": {}, "users": []}
-if DB:
+if MONGO is not None:
+    doc = MONGO.find_one({"_id": 1})
+    if doc:
+        store.update(json.loads(doc["data"]))
+elif DB:
     import psycopg
     with psycopg.connect(DB) as c:
         c.execute("CREATE TABLE IF NOT EXISTS kv (id int PRIMARY KEY, data text NOT NULL)")
@@ -31,6 +39,9 @@ class Session:
     def update(self, **kw): self._d().update(kw)
 
 def save():
+    if MONGO is not None:
+        MONGO.replace_one({"_id": 1}, {"data": json.dumps(store)}, upsert=True)
+        return
     if DB:
         with psycopg.connect(DB) as c:
             c.execute("INSERT INTO kv VALUES (1, %s) ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data", (json.dumps(store),))
