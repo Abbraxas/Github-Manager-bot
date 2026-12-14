@@ -1,4 +1,9 @@
 {"name": "github-manager-bot", "description": "GitHub manager Telegram bot",
-"env": {"BOT_TOKEN": {"description": "From @BotFather"}, "OWNER_ID": {"description": "Your numeric Telegram ID"}, "DATABASE_URL": {"description": "database url"}, "SECRET_KEY": {"description": "Fernet key, see README"}},
-"formation": {"worker": {"quantity": 1, "size": "eco"}},
-"addons": ["heroku-postgresql:essential-0"], "buildpacks": [{"url": "heroku/python"}]}
+ "env": {
+   "BOT_TOKEN": {"description": "From @BotFather"},
+   "OWNER_ID": {"description": "Your numeric Telegram ID"},
+   "SECRET_KEY": {"description": "Fernet key, see README"},
+   "DATABASE_URL": {"description": "MongoDB or Postgres URL"}
+ },
+ "formation": {"worker": {"quantity": 1, "size": "eco"}},
+ "buildpacks": [{"url": "heroku/python"}]}
